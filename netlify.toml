@@ -1,0 +1,28 @@
+[build]
+  command = "npm run check"
+  publish = "public"
+  functions = "functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[build.processing]
+  skip_processing = true
+
+[[redirects]]
+  from = "/refurbished.html"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/thankyou.html"
+  to = "/"
+  status = 302
