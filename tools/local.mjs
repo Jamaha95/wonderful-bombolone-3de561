@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {mkdirSync,readFileSync,writeFileSync,readdirSync,rmSync,existsSync} from 'node:fs';
 import {digest} from '../lib/lock.mjs';
-import {serve} from '../lib/server.mjs';
+import {serve,isCustomerPath} from '../lib/server.mjs';
 import {join} from 'node:path';
 const dir='.local/data';
 mkdirSync(dir,{recursive:true});
@@ -35,7 +35,7 @@ createServer(async(req,res)=>{
   if(req.headers.host!=='127.0.0.1:'+port)throw Error('Wrong host');
   const addr=new URL(req.url,origin);
   if(addr.origin!==origin)throw Error('Wrong origin');
-  if(!addr.pathname.startsWith('/private/')&&addr.pathname!=='/admin'&&!addr.pathname.startsWith('/admin/')){
+  if(!isCustomerPath(addr.pathname)&&!addr.pathname.startsWith('/private/')&&addr.pathname!=='/admin'&&!addr.pathname.startsWith('/admin/')){
     const filename=addr.pathname.slice(1)||'index.html';
     if(req.method==='POST')return res.writeHead(405).end();
     if(filename==='intake.html'||!assets.includes(filename)||filename.startsWith('_'))return res.writeHead(302,{Location:'/'}).end();

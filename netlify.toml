@@ -9,17 +9,20 @@
 [functions]
   node_bundler = "esbuild"
 
+[functions.home]
+  included_files = ["public/index.html"]
+
 [build.processing.html]
   pretty_urls = false
 
 [[redirects]]
   from = "/refurbished.html"
-  to = "/"
+  to = "/refurbished-bikes"
   status = 302
 
 [[redirects]]
   from = "/privacy.html"
-  to = "/"
+  to = "/privacy"
   status = 302
 
 [[redirects]]

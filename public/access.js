@@ -18,7 +18,7 @@ element('sign-in').onsubmit=async e=>{
   try{
     const res=await fetch('/private/login',{method:'POST',headers:{'Content-Type':'application/json','X-Hartshorn':'1'},body,redirect:'error'});
     if(res.status===204){
-      location.replace('/private/index.html');
+      location.replace('/');
       return;
     }
     error.textContent=res.status===429?'Please wait 15 minutes before trying again.':res.status===401?'Please check your password and try again.':'Sign-in is temporarily unavailable.';
