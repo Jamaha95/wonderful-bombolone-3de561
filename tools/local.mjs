@@ -35,9 +35,10 @@ createServer(async(req,res)=>{
   if(req.headers.host!=='127.0.0.1:'+port)throw Error('Wrong host');
   const addr=new URL(req.url,origin);
   if(addr.origin!==origin)throw Error('Wrong origin');
-  if(!addr.pathname.startsWith('/private/')){
+  if(!addr.pathname.startsWith('/private/')&&addr.pathname!=='/admin'&&!addr.pathname.startsWith('/admin/')){
     const filename=addr.pathname.slice(1)||'index.html';
-    if(!assets.includes(filename)||filename.startsWith('_'))return res.writeHead(302,{Location:'/'}).end();
+    if(req.method==='POST')return res.writeHead(405).end();
+    if(filename==='intake.html'||!assets.includes(filename)||filename.startsWith('_'))return res.writeHead(302,{Location:'/'}).end();
     return res.writeHead(200,{'Content-Type':mimes[filename.split('.').pop()],'Cache-Control':'no-store'}).end(readFileSync('public/'+filename));
   }
   const parts=[];for await (const chunk of req)parts.push(chunk);

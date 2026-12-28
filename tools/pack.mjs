@@ -16,7 +16,7 @@ for(const item of readdirSync('private',{recursive:true,withFileTypes:true})){
  if(!item.isFile())continue;
  const name=(item.parentPath+'/'+item.name).replaceAll('\\','/').replace(/^private\//,'');
  if(name==='assets/images/rider.webp'||name==='thankyou.html')continue;
- if(!/^(assets\/[\w./-]+|[a-z]+\.(?:html|js|css))$/.test(name))throw Error(name);
+ if(!/^(assets\/[\w./-]+|[a-z]+\.(?:html|js|css|json))$/.test(name))throw Error(name);
  files[name]=readFileSync('private/'+name).toString('base64');
 }
 const encrypted=seal(files,config.key);

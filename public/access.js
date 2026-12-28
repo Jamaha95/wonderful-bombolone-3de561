@@ -21,7 +21,7 @@ element('sign-in').onsubmit=async e=>{
       location.replace('/private/index.html');
       return;
     }
-    error.textContent=res.status===429?'Please wait 15 minutes before trying again.':res.status===401?'Please check your password and try again.':'Owner sign-in is temporarily unavailable.';
+    error.textContent=res.status===429?'Please wait 15 minutes before trying again.':res.status===401?'Please check your password and try again.':'Sign-in is temporarily unavailable.';
   }catch{error.textContent='Cannot reach the website. Check your connection.';}
   button.disabled=false;button.textContent='Unlock website';password.focus();
 };

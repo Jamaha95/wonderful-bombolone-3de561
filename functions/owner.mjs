@@ -1,6 +1,6 @@
 import {getStore} from '@netlify/blobs';
 import {serve} from '../lib/server.mjs';
-export const config={path:'/private/*'};
+export const config={path:['/private/*','/admin','/admin/*']};
 export default async function handler(request,context){
   const host=new URL(request.url).hostname;
   if(!['hartshorncycles.co.uk','www.hartshorncycles.co.uk','wonderful-bombolone-3de561.netlify.app'].includes(host)){

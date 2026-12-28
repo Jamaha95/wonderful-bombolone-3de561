@@ -9,8 +9,8 @@
 [functions]
   node_bundler = "esbuild"
 
-[build.processing]
-  skip_processing = true
+[build.processing.html]
+  pretty_urls = false
 
 [[redirects]]
   from = "/refurbished.html"
@@ -26,3 +26,15 @@
   from = "/thankyou.html"
   to = "/"
   status = 302
+
+[[redirects]]
+  from = "/intake.html"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/intake"
+  to = "/"
+  status = 302
+  force = true
