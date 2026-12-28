@@ -8,11 +8,11 @@
   },
   "scripts": {
     "start": "node tools/local.mjs",
-    "test": "node tools/verify.mjs",
-    "check": "node tools/verify.mjs"
+    "test": "node tools/verify.mjs && node --test tools/workshop.test.mjs",
+    "check": "node tools/verify.mjs && node --test tools/workshop.test.mjs"
   },
   "dependencies": {
-    "@netlify/blobs": "11.1.15"
+    "@netlify/blobs": "11.1.15",
+    "nodemailer": "11.4.1"
   }
 }
-

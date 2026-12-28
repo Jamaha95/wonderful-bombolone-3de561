@@ -2,7 +2,9 @@ import {getStore} from '@netlify/blobs';
 import {serve} from '../lib/server.mjs';
 export const config={path:[
   '/private/*','/admin','/admin/*',
-  '/refurbished-bikes','/refurbished-bikes/','/privacy','/privacy/',
+  '/refurbished-bikes','/refurbished-bikes/*',
+  '/repairs','/repairs/','/about','/about/','/book','/book/','/guides','/guides/','/track','/track/','/how-it-works','/how-it-works/',
+  '/privacy','/privacy/',
   '/assets/*','/api/photos/*','/style.css','/script.js','/session.js','/inventory.js'
 ]};
 export default async function handler(request,context){
