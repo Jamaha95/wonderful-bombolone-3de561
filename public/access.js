@@ -18,7 +18,10 @@ element('sign-in').onsubmit=async e=>{
   try{
     const res=await fetch('/private/login',{method:'POST',headers:{'Content-Type':'application/json','X-Hartshorn':'1'},body,redirect:'error'});
     if(res.status===204){
-      location.replace('/');
+      const target=location.hash;
+      if(/^#bike-[a-f0-9]{16}$/.test(target))location.replace('/refurbished-bikes/'+target.slice(6));
+      else if(/^#HC-[0-9A-F]{16}$/.test(target))location.replace('/track'+target);
+      else location.replace('/');
       return;
     }
     error.textContent=res.status===429?'Please wait 15 minutes before trying again.':res.status===401?'Please check your password and try again.':'Sign-in is temporarily unavailable.';

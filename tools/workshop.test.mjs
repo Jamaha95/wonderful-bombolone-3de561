@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import nodemailer from 'nodemailer';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {digest,seal,token} from '../lib/lock.mjs';
 import {workflow,shopData,visibleBikes,reminders} from '../lib/workshop.mjs';
 
@@ -60,4 +62,17 @@ test('Booking, messages, consent and reminder deduplication',async t=>{
  assert.equal(sent.length,3);
  assert.equal((await call('track','POST',{code,email,stop:true})).data.consent,false);
  assert.equal((await call('desk','GET',undefined,true)).data.jobs[0].due,'');
+});
+test('Login returns only to the selected listing, repair tracker or home',async()=>{
+ const source=readFileSync('public/access.js','utf8');
+ for(const [hash,expected] of [['#bike-abcdef0123456789','/refurbished-bikes/abcdef0123456789'],['#HC-0123456789ABCDEF','/track#HC-0123456789ABCDEF'],['#https://example.com','/'],['','/']]){
+  const nodes={};let destination;
+  runInNewContext(source,{
+   document:{getElementById:id=>nodes[id]??={},querySelectorAll:()=>[]},
+   window:{addEventListener(){}},location:{hash,replace:u=>{destination=u}},
+   fetch:async()=>({status:204})
+  });
+  await nodes['sign-in'].onsubmit({preventDefault(){}});
+  assert.equal(destination,expected);
+ }
 });
